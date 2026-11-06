@@ -1,0 +1,26 @@
+# Local configuration (absolute paths, private data locations)
+config/paths.yaml
+
+# Never commit data, predictions, weights or results
+*.nii
+*.nii.gz
+*.npz
+*.pkl
+*.pth
+*.dcm
+*.tfm
+*.zip
+outputs/
+results/
+private/
+
+# Patient-level tables and clinical sheets stay local
+*.csv
+*.xlsx
+*.xls
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/

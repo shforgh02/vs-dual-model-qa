@@ -1,0 +1,43 @@
+# Copy this file to `paths.yaml` (same folder) and edit the paths for your machine.
+# `paths.yaml` is git-ignored. All paths are absolute. Forward slashes work on Windows.
+
+external:                      # Independent external cohort (institutional, not public)
+  arma_images: /data/external/ArmA_ceT1/imagesTs          # ceT1, VS_xxx_0000.nii.gz
+  armb_images: /data/external/ArmB_hrT2/imagesTs          # hrT2, VS_xxx_0000.nii.gz
+  arma_gt:     /data/external/ArmA_ceT1/labelsTs_calibrated   # calibrated reference (scripts/04_gt_calibration)
+  armb_gt:     /data/external/ArmB_hrT2/labelsTs_calibrated
+  arma_gt_raw: /data/external/ArmA_ceT1/labelsTs          # RTSTRUCT rasterised, before calibration
+  armb_gt_raw: /data/external/ArmB_hrT2/labelsTs
+
+predictions:                   # nnU-Net 5-fold ensemble outputs with --save_probabilities (.npz)
+  our_arma: /data/predictions/ours_ceT1
+  our_armb: /data/predictions/ours_hrT2
+  kuj_arma: /data/predictions/kujawa_ceT1
+  kuj_armb: /data/predictions/kujawa_hrT2
+
+models:
+  blob_gate_dir: /models/blob_gate                        # blob_gate_fold_{0..4}.pth
+  metalearner_train_csv: /data/internal/training_true_blobs_features.csv
+
+internal:                      # Development data (public datasets) and out-of-fold predictions
+  oof_dirs:
+    - /data/internal/val_fold_0/output
+    - /data/internal/val_fold_1/output
+    - /data/internal/val_fold_2/output
+    - /data/internal/val_fold_3/output
+    - /data/internal/val_fold_4/output
+  images_tr: /data/nnUNet_raw/Dataset301_ArmA_ceT1/imagesTr
+  labels_tr: /data/nnUNet_raw/Dataset301_ArmA_ceT1/labelsTr
+  splits_json: /data/nnUNet_preprocessed/Dataset301_ArmA_ceT1/splits_final.json
+
+private:                       # Identifiable data: keep local, never commit, never publish
+  dicom_root: /private/VS_Local_Data                      # per-patient DICOM + RTDOSE/RTPLAN/RTSTRUCT
+  rx_dose_csv: /private/rx_dose.csv                       # columns: UID, Rx_Dose_Gy (de-identified)
+
+outputs:
+  work_dir: /work/vsseg_outputs                           # large per-case NIfTI written here
+  results_dir: /work/vsseg_results                        # result CSVs
+
+runtime:
+  sitk_threads: 8
+  torch_device: auto                                      # auto | cpu | cuda

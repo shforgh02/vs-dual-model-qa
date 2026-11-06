@@ -1,0 +1,23 @@
+# Versions used for the final results (Windows 11, Python 3.12.9, CPU). XGBoost output depends
+# on the library version, so keep these pinned to reproduce the meta-learner exactly.
+numpy==2.2.6
+scipy==1.16.3
+pandas==2.3.3
+SimpleITK==2.5.0
+nibabel==5.3.2
+scikit-learn==1.8.0
+xgboost==2.1.4
+torch==2.6.0
+pydicom==3.0.2
+matplotlib==3.10.9
+seaborn==0.13.2
+statsmodels==0.14.6
+PyYAML==6.0.2
+tqdm==4.67.1
+openpyxl==3.1.5
+tabulate
+python-docx==1.2.0
+# Only for stages 01 / 02 / 03 (training, inference, baselines):
+# nnunetv2          (training used nnU-Net v2 with PyTorch 2.4.1 + CUDA 12.4)
+# rt_utils          (RTSTRUCT rasterisation in 01_data_prep)
+# modal             (optional: the original cloud runs of 03 / 05)

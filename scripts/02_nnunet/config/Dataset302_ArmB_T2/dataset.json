@@ -1,0 +1,15 @@
+{
+    "channel_names": {
+        "0": "T2"
+    },
+    "labels": {
+        "background": 0,
+        "tumor": 1
+    },
+    "numTraining": 712,
+    "file_ending": ".nii.gz",
+    "name": "Dataset302_ArmB_T2",
+    "description": "Isolated Single-Channel: Train(TCIA+UCSD), Test(Local)",
+    "reference": "Multicohort",
+    "licence": "CC-BY-SA 4.0"
+}
